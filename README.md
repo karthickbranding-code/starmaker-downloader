@@ -6,7 +6,7 @@ Repository: https://github.com/karthickbranding-code/starmaker-downloader
 
 ## Current first-build scope
 - Responsive paste-link interface.
-- Backend validates submitted hostnames against an allowlists.
+- Backend validates submitted hostnames against an allowlist.
 - Direct recording IDs are read from supported query/path patterns.
 - StarMaker Onelink redirects are followed manually with a redirect limit and host validation.
 - The resolver does not mistake `from_sid` for a recording ID.
