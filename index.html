@@ -1,13 +1,54 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Preview publicly accessible StarMaker recordings and download media you have permission to use."><meta name="theme-color" content="#111111"><title>StarMaker Downloader — Audio & Video</title><link rel="stylesheet" href="assets/css/style.css"></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101114">
+<title>StarMaker Downloader</title>
+<style>
+:root{color-scheme:dark;--bg:#101114;--panel:#191b20;--line:#30333b;--muted:#a5a8b2;--text:#f7f7f8;--accent:#ff5266}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#30212a 0,transparent 48%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,sans-serif;display:grid;place-items:center;padding:24px}.wrap{width:min(100%,650px)}.brand{font-weight:700;letter-spacing:-.3px;margin-bottom:54px}.brand span{color:#ff7888}main{text-align:center}small{color:#ff9aa5;letter-spacing:2px;font-weight:700;font-size:10px}h1{font-size:clamp(36px,7vw,58px);line-height:1.05;letter-spacing:-2px;margin:18px 0}h1 span{color:#ff7182}.intro{color:var(--muted);line-height:1.7;margin:0 auto 28px;max-width:490px}.form{display:flex;gap:8px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px}input{flex:1;min-width:0;background:transparent;border:0;outline:0;padding:13px;color:var(--text);font:inherit}button,.download{border:0;border-radius:9px;background:var(--accent);color:white;padding:13px 18px;font-weight:700;text-decoration:none;cursor:pointer}button:disabled{opacity:.5}.message{margin:18px 0 0;padding:14px;border:1px solid var(--line);border-radius:10px;color:var(--muted);line-height:1.6;text-align:left}.result{margin-top:18px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;text-align:left}.result h2{font-size:18px;margin:0 0 8px}.result p{font-size:13px;color:var(--muted);line-height:1.6}.download{display:inline-block;margin-top:6px}.note{font-size:11px;color:#858995;margin-top:34px;line-height:1.6;text-align:center}[hidden]{display:none!important}@media(max-width:520px){body{padding:20px}.brand{margin-bottom:42px}.form{display:grid}.form button{width:100%}}
+</style>
+</head>
 <body>
-<header class="topbar"><a class="brand" href="./" aria-label="StarMaker Downloader home"><span class="brand-mark">S</span><span>StarMaker <b>Downloader</b></span></a><span class="top-note">AUDIO + VIDEO</span></header>
+<div class="wrap">
+<div class="brand">S <span>StarMaker</span> Downloader</div>
 <main>
-<section class="hero"><div class="eyebrow"><span class="pulse"></span> SIMPLE RECORDING TOOL</div><h1>Your StarMaker recording.<br><span>Ready to preview.</span></h1><p class="intro">Paste a public StarMaker share link to check whether its recording media is accessible.</p>
-<form id="resolver-form" class="link-form"><label class="sr-only" for="song-url">StarMaker song link</label><input id="song-url" name="url" type="url" placeholder="Paste your StarMaker song link here…" autocomplete="url" required><button id="submit-button" type="submit"><span>Find recording</span><span aria-hidden="true">↗</span></button></form>
-<p class="support-note">Accepts supported direct recording links and StarMaker Onelink shares.</p><div id="status" class="status" role="status" aria-live="polite" hidden></div></section>
-<section id="result" class="result" hidden><div class="result-heading"><div><span class="section-kicker">MATCH FOUND</span><h2>Recording preview</h2></div><span class="available-pill">Media verified</span></div>
-<div class="player-card"><div class="cover"><span>♫</span><small>STARMaker</small></div><div class="player-content"><h3 id="recording-title">StarMaker recording</h3><p id="recording-detail">Public media resource</p><video id="video-preview" controls playsinline preload="metadata" hidden></video><audio id="audio-preview" controls preload="metadata" hidden></audio><div class="download-actions"><a id="video-download" class="download-button primary" href="#" target="_blank" rel="noopener">Download original video <span>↓</span></a><a id="audio-download" class="download-button secondary" href="#" target="_blank" rel="noopener">Open audio track <span>↗</span></a></div><p class="format-note">The source URL is checked before it is shown. MP3 conversion is not enabled in this first build; the audio track can be previewed when supported by your browser.</p></div></div></section>
-<section class="how"><div><span class="section-kicker">HOW IT WORKS</span><h2>Three simple steps</h2></div><div class="steps"><article><span>01</span><h3>Paste a link</h3><p>Use a supported StarMaker recording or share link.</p></article><article><span>02</span><h3>Resolve & check</h3><p>The server identifies the recording and checks public media availability.</p></article><article><span>03</span><h3>Preview</h3><p>Preview accessible media and open the original file to download.</p></article></div></section>
-<p class="notice"><b>Use responsibly.</b> Only download recordings you own or have permission to save. Private recordings and access controls are not bypassed.</p></main>
-<footer><span>© <span id="year"></span> StarMaker Downloader</span><a href="https://github.com/karthickbranding-code/starmaker-downloader" target="_blank" rel="noopener">Open-source project ↗</a></footer><script src="assets/js/app.js" defer></script></body></html>
+<small>ORIGINAL RECORDING</small>
+<h1>Save your <span>StarMaker</span><br>recording.</h1>
+<p class="intro">Paste a public StarMaker recording link. This simple page checks for a recording ID and prepares the original MP4 link.</p>
+<form class="form" id="form">
+<input id="share" type="url" placeholder="Paste StarMaker share link…" required aria-label="StarMaker share link">
+<button id="submit" type="submit">Get MP4 link</button>
+</form>
+<div id="message" class="message" role="status" hidden></div>
+<section id="result" class="result" hidden>
+<h2>Candidate MP4 link</h2>
+<p id="detail"></p>
+<a id="download" class="download" href="#" target="_blank" rel="noopener">Open original MP4 ↗</a>
+<p>This media URL pattern is not yet confirmed for every StarMaker recording. If it does not open, this link format needs testing. Shortened Onelink URLs cannot be resolved by a standalone HTML page.</p>
+</section>
+</main>
+<p class="note">Only use recordings you own or have permission to save. Private recordings and access controls are not bypassed.</p>
+</div>
+<script>
+const form=document.querySelector("#form"),input=document.querySelector("#share"),message=document.querySelector("#message"),result=document.querySelector("#result"),detail=document.querySelector("#detail"),download=document.querySelector("#download");
+form.addEventListener("submit",event=>{
+ event.preventDefault();result.hidden=true;message.hidden=true;
+ let url;try{url=new URL(input.value.trim())}catch{message.textContent="Please enter a valid share URL.";message.hidden=false;return}
+ const host=url.hostname.toLowerCase();
+ if(!(host==="starmakerstudios.com"||host.endsWith(".starmakerstudios.com"))){message.textContent="This simple version accepts direct StarMaker recording links only. Shortened Onelink shares need a server to follow their redirect.";message.hidden=false;return}
+ const params=url.searchParams;let id="";
+ for(const key of ["recordingId","recording_id","sid"]){const value=params.get(key);if(value&&/^\d{8,24}$/.test(value)){id=value;break}}
+ if(!id){const match=url.pathname.match(/\/(?:recordings?|share)\/(\d{8,24})(?:\/|$)/i);if(match)id=match[1]}
+ if(!id){message.textContent="No supported recording ID was found in this link. We need a real sample link to confirm its format.";message.hidden=false;return}
+ const mediaUrl="https://static.smintro.com/production/uploading/recordings/"+encodeURIComponent(id)+"/master.mp4";
+ detail.textContent="Recording ID: "+id;
+ download.href=mediaUrl;
+ result.hidden=false;
+ message.textContent="A candidate media link has been prepared. Open it to check whether the original recording is publicly available.";
+ message.hidden=false;
+});
+</script>
+</body>
+</html>
